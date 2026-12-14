@@ -1,0 +1,14 @@
+name: Trigger action on CRON
+
+on:
+  schedule:
+    # * is a special character in YAML, so quote this string
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  test-schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - name: run every half an hour
+        run: echo "Running every 30 minutes"
